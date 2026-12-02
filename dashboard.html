@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shelfwise - inventory management for growing businesses.">
+  <title>Dashboard | Shelfwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top"><a href="dashboard.html" class="logo"><span class="logo-mark"
+            aria-hidden="true"></span>Shelfwise</a><button class="icon-btn sidebar-close" id="sidebarClose"
+          aria-label="Close menu">&times;</button></div>
+      <nav class="nav"><a href="dashboard.html" class="nav-link active"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />
+          </svg>Dashboard</a><a href="sales.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+          </svg>Sales</a><a href="purchases.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
+          </svg>Purchases</a></nav>
+      <div class="sidebar-bottom">
+        <div class="user"><span class="avatar">SA</span>
+          <div><strong>Store Admin</strong><small>My Business</small></div>
+        </div><a href="login.html" class="btn btn-ghost btn-block" id="logoutBtn">Log out</a>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="content">
+      <header class="topbar"><button class="icon-btn hamburger" id="menuBtn" aria-label="Open menu"
+          aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+        <div>
+          <h1>Dashboard</h1>
+          <p class="muted">A quick look at your stock, sales and purchases.</p>
+        </div>
+      </header>
+      <main class="main">
+        <section class="stats" aria-label="Business overview">
+          <article class="stat ">
+            <p>Total products</p><strong id="statProducts">248</strong><small>Across 6 categories</small>
+          </article>
+          <article class="stat ">
+            <p>Stock value</p><strong id="statValue">Rs 2,450,000</strong><small>Based on purchase price</small>
+          </article>
+          <article class="stat up">
+            <p>Total sales</p><strong id="statSales">Rs 526,000</strong><small>This month</small>
+          </article>
+          <article class="stat ">
+            <p>Total purchases</p><strong id="statPurchases">Rs 332,000</strong><small>This month</small>
+          </article>
+          <article class="stat warn">
+            <p>Low stock items</p><strong id="statLow">7</strong><small>Need reordering</small>
+          </article>
+          <article class="stat warn">
+            <p>Out of stock</p><strong id="statOut">2</strong><small>Currently unavailable</small>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shelfwise - inventory management for growing businesses.">
+  <title>Sales | Shelfwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top"><a href="dashboard.html" class="logo"><span class="logo-mark"
+            aria-hidden="true"></span>Shelfwise</a><button class="icon-btn sidebar-close" id="sidebarClose"
+          aria-label="Close menu">&times;</button></div>
+      <nav class="nav"><a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />
+          </svg>Dashboard</a><a href="sales.html" class="nav-link active"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+          </svg>Sales</a><a href="purchases.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
+          </svg>Purchases</a></nav>
+      <div class="sidebar-bottom">
+        <div class="user"><span class="avatar">SA</span>
+          <div><strong>Store Admin</strong><small>My Business</small></div>
+        </div><a href="login.html" class="btn btn-ghost btn-block" id="logoutBtn">Log out</a>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="content">
+      <header class="topbar"><button class="icon-btn hamburger" id="menuBtn" aria-label="Open menu"
+          aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+        <div>
+          <h1>Sales</h1>
+          <p class="muted">Record sales and track customer invoices.</p>
+        </div>
+      </header>
+      <main class="main">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>New sale</h2>
+          </div>
+          <form id="salesForm" class="form-grid" novalidate>
+            <div class="field"><label for="partyName">Customer</label><input type="text" id="partyName"
+                placeholder="Enter customer or shop name" required></div>
+            <div class="field"><label for="productSelect">Product</label><select id="productSelect" required>
+                <option value="">Select a product</option>
+                <option>Wireless Mouse</option>
+                <option>USB-C Hub 7-in-1</option>
+                <option>Packing Tape 48mm</option>
+                <option>Thermal Label Roll</option>
+              </select></div>
+            <div class="field"><label for="quantity">Quantity</label><input type="number" id="quantity" min="1"
+                placeholder="Enter quantity, e.g. 25" required></div>
+            <div class="field"><label for="unitPrice">Unit price (PKR)</label><input type="number" id="unitPrice"
+                min="0" step="0.01" placeholder="Enter price per unit, e.g. 1,850" required></div>
+            <div class="field"><label for="date">Date</label><input type="date" id="date" required></div>
+            <div class="field form-action"><button type="submit" class="btn btn-primary btn-block" id="saveBtn">Record
+                sale</button></div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Sale history</h2><input type="search" id="searchInput" class="search"
+              placeholder="Search by customer or product" aria-label="Search records">
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Total (PKR)</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr>
+                  <td data-label="Customer">City Mart Stores</td>
+                  <td data-label="Product">Wireless Mouse</td>
+                  <td data-label="Qty">24</td>
+                  <td data-label="Total (PKR)">Rs 43,200</td>
+                  <td data-label="Date">Nov 28, 2026</td>
+                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td data-label="Customer">Prime Office Supply</td>
+                  <td data-label="Product">USB-C Hub 7-in-1</td>
+                  <td data-label="Qty">6</td>
+                  <td data-label="Total (PKR)">Rs 21,600</td>
+                  <td data-label="Date">Nov 27, 2026</td>
+                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td data-label="Customer">Metro Electronics</td>
+                  <td data-label="Product">Thermal Label Roll</td>
+                  <td data-label="Qty">40</td>
+                  <td data-label="Total (PKR)">Rs 26,000</td>
+                  <td data-label="Date">Nov 25, 2026</td>
+                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td data-label="Customer">Northgate Retail</td>
+                  <td data-label="Product">Packing Tape 48mm</td>
+                  <td data-label="Qty">120</td>
+                  <td data-label="Total (PKR)">Rs 36,000</td>
+                  <td data-label="Date">Nov 22, 2026</td>
+                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="empty" id="emptyState" hidden>No records yet. Add your first sale above.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/sales.js"></script>
+</body>
+
+</html>

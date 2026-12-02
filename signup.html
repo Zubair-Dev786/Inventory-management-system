@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shelfwise - inventory management for growing businesses.">
+  <title>Create your account | Shelfwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-body">
+  <main class="auth">
+    <aside class="auth-side">
+      <a href="login.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>Shelfwise</a>
+      <div class="auth-side-copy">
+        <h2>Set up your workspace in under two minutes.</h2>
+        <ul class="auth-points">
+          <li>Live stock levels across every product</li>
+          <li>Purchases and sales in one clean ledger</li>
+          <li>Low-stock alerts before you run out</li>
+        </ul>
+      </div>
+      <p class="auth-side-foot">Built for small shops, warehouses and growing distributors.</p>
+    </aside>
+    <section class="auth-main">
+      <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="muted">Start tracking stock, sales and purchases today.</p>
+        <div class="alert" id="formMessage" role="alert" hidden></div>
+        <form id="signupForm" novalidate>
+          <div class="field"><label for="fullName">Full name</label><input type="text" id="fullName" name="fullName"
+              placeholder="Enter your full name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Work email</label><input type="email" id="email" name="email"
+              placeholder="you@yourcompany.com" autocomplete="email" required></div>
+          <div class="field"><label for="businessName">Business name</label><input type="text" id="businessName"
+              name="businessName" placeholder="Enter your business name" required></div>
+          <div class="field"><label for="password">Password</label>
+            <div class="pw"><input type="password" id="password" name="password" placeholder="Minimum 8 characters"
+                autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle"
+                id="passwordToggle" aria-label="Show password">Show</button></div>
+          </div>
+          <div class="field"><label for="confirmPassword">Confirm password</label>
+            <div class="pw"><input type="password" id="confirmPassword" name="confirmPassword"
+                placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required><button
+                type="button" class="pw-toggle" id="confirmPasswordToggle" aria-label="Show password">Show</button>
+            </div>
+          </div><button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create account</button>
+        </form>
+        <p class="auth-foot">Already have an account? <a href="login.html">Sign in</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="js/signup.js"></script>
+</body>
+
+</html>
