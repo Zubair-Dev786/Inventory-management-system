@@ -1,8 +1,20 @@
-// Element selectors only. Add your Supabase logic below.
+import { formValidation } from "./validation";
+
 const form = document.getElementById('resetForm');
-const message = document.getElementById('formMessage');
 const newPassword = document.getElementById('newPassword');
-const newPasswordToggle = document.getElementById('newPasswordToggle');
 const confirmNewPassword = document.getElementById('confirmNewPassword');
-const confirmNewPasswordToggle = document.getElementById('confirmNewPasswordToggle');
 const resetBtn = document.getElementById('resetBtn');
+
+
+resetBtn.onclick = () => {
+    const validation = formValidation(
+        false,
+        false,
+        newPassword.value,
+        confirmNewPassword.value,
+    );
+
+    if (!validation) {
+        return false
+    };
+}
