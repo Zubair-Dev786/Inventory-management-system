@@ -2,6 +2,7 @@ import { formValidation } from "./validation.js";
 import { supabase } from "./supabase.js";
 
 const form = document.getElementById('resetForm');
+const message = document.getElementById('formMessage');
 const newPassword = document.getElementById('newPassword');
 const confirmNewPassword = document.getElementById('confirmNewPassword');
 const resetBtn = document.getElementById('resetBtn');

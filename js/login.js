@@ -3,6 +3,7 @@ import { supabase } from "./supabase.js";
 
 
 const form = document.getElementById('loginForm');
+const message = document.getElementById('formMessage');
 const email = document.getElementById('email');
 const password = document.getElementById('password');
 const rememberMe = document.getElementById('rememberMe');

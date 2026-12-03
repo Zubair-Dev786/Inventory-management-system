@@ -33,7 +33,7 @@
           </svg>Employees</a></nav>
       <div class="sidebar-bottom">
         <div class="user"><span class="avatar">SA</span>
-          <div><strong>Store Admin</strong><small>My Business</small></div>
+          <div><strong>Store Admin</strong><small>Administrator</small></div>
         </div><a href="login.html" class="btn btn-ghost btn-block" id="logoutBtn">Log out</a>
       </div>
     </aside>
@@ -50,37 +50,47 @@
       </header>
       <main class="main">
         <section class="stats" aria-label="Business overview">
-          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <article class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" />
               </svg></span>
             <p>Total products</p><strong id="statProducts">248</strong><small>Items in your inventory</small>
           </article>
-          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <article class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 7h18v12H3zM3 7l3-4h12l3 4M16 13h2" />
               </svg></span>
             <p>Stock value</p><strong id="statValue">Rs 2,450,000</strong><small>Based on purchase price</small>
-          </article>
-          <article class="stat up"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
-              </svg></span>
-            <p>Total sales</p><strong id="statSales">Rs 526,000</strong><small>This month</small>
-          </article>
-          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
-              </svg></span>
-            <p>Total purchases</p><strong id="statPurchases">Rs 332,000</strong><small>This month</small>
-          </article>
-          <article class="stat warn"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-              </svg></span>
-            <p>Low stock items</p><strong id="statLow">7</strong><small>Need reordering</small>
           </article>
           <article class="stat warn"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M15 9l-6 6M9 9l6 6" />
               </svg></span>
-            <p>Out of stock</p><strong id="statOut">2</strong><small>Currently unavailable</small>
+            <p>Out of stock</p><strong id="statOut">2</strong><small>Products to restock</small>
+          </article>
+          <article class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+              </svg></span>
+            <p>Total employees</p><strong id="statEmployees">5</strong><small>Working in your shop</small>
+          </article>
+          <article class="stat up"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+              </svg></span>
+            <p>Total sales</p><strong id="statSales">Rs 640,000</strong><small>This month</small>
+          </article>
+          <article class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
+              </svg></span>
+            <p>Total purchases</p><strong id="statPurchases">Rs 332,000</strong><small>This month</small>
+          </article>
+          <article class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01" />
+              </svg></span>
+            <p>Total salaries</p><strong id="statSalaries">Rs 260,000</strong><small>Monthly payroll</small>
+          </article>
+          <article class="stat up"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+              </svg></span>
+            <p>Net profit</p><strong id="statProfit">Rs 48,000</strong><small>Sales - purchases - salaries</small>
           </article>
         </section>
       </main>

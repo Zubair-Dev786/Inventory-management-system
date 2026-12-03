@@ -36,7 +36,7 @@
                     </svg>Employees</a></nav>
             <div class="sidebar-bottom">
                 <div class="user"><span class="avatar">SA</span>
-                    <div><strong>Store Admin</strong><small>My Business</small></div>
+                    <div><strong>Store Admin</strong><small>Administrator</small></div>
                 </div><a href="login.html" class="btn btn-ghost btn-block" id="logoutBtn">Log out</a>
             </div>
         </aside>
@@ -60,51 +60,18 @@
                         </div>
                     </div>
                     <form id="employeeForm" class="form-grid" novalidate>
-                        <h3 class="form-section-title">Personal details</h3>
                         <div class="field"><label for="fullName">Full name <span class="req">*</span></label><input
                                 type="text" id="fullName" placeholder="Enter employee full name" required></div>
                         <div class="field"><label for="phone">Phone number <span class="req">*</span></label><input
                                 type="tel" id="phone" placeholder="e.g. 0300 1234567" required></div>
-                        <div class="field"><label for="email">Email address</label><input type="email" id="email"
-                                placeholder="employee@yourcompany.com"></div>
-                        <div class="field"><label for="cnic">CNIC number <span class="req">*</span></label><input
-                                type="text" id="cnic" placeholder="e.g. 42101-1234567-1" required></div>
-                        <div class="field span-2"><label for="address">Residential address</label><input type="text"
-                                id="address" placeholder="Enter street, area and city"></div>
-                        <h3 class="form-section-title">Job details</h3>
-                        <div class="field"><label for="role">Role / designation <span
-                                    class="req">*</span></label><select id="role" required>
-                                <option value="">Select a role</option>
-                                <option value="Store Manager">Store Manager</option>
-                                <option value="Sales Associate">Sales Associate</option>
-                                <option value="Cashier">Cashier</option>
-                                <option value="Warehouse Keeper">Warehouse Keeper</option>
-                                <option value="Delivery Rider">Delivery Rider</option>
-                                <option value="Accountant">Accountant</option>
-                            </select></div>
-                        <div class="field"><label for="employmentType">Employment type <span
-                                    class="req">*</span></label><select id="employmentType" required>
-                                <option value="Full-time">Full-time</option>
-                                <option value="Part-time">Part-time</option>
-                                <option value="Contract">Contract</option>
-                            </select></div>
-                        <div class="field"><label for="joiningDate">Joining date <span
-                                    class="req">*</span></label><input type="date" id="joiningDate" placeholder=""
-                                required></div>
+                        <div class="field"><label for="role">Role <span class="req">*</span></label><input type="text"
+                                id="role" placeholder="Enter role, e.g. Cashier" required></div>
                         <div class="field"><label for="salary">Monthly salary (PKR) <span
                                     class="req">*</span></label><input type="number" id="salary"
                                 placeholder="Enter monthly salary, e.g. 45000" required></div>
-                        <div class="field"><label for="status">Status <span class="req">*</span></label><select
-                                id="status" required>
-                                <option value="Active">Active</option>
-                                <option value="On leave">On leave</option>
-                                <option value="Inactive">Inactive</option>
-                            </select></div>
-                        <h3 class="form-section-title">Emergency contact</h3>
-                        <div class="field"><label for="emergencyName">Contact person name</label><input type="text"
-                                id="emergencyName" placeholder="Enter contact person name"></div>
-                        <div class="field"><label for="emergencyPhone">Contact phone number</label><input type="tel"
-                                id="emergencyPhone" placeholder="e.g. 0321 7654321"></div>
+                        <div class="field"><label for="joiningDate">Joining date <span
+                                    class="req">*</span></label><input type="date" id="joiningDate" placeholder=""
+                                required></div>
                         <div class="form-actions"><button type="reset" class="btn btn-outline" id="resetBtn">Clear
                                 form</button><button type="submit" class="btn btn-primary" id="saveBtn">Add
                                 employee</button></div>
@@ -119,97 +86,88 @@
                             aria-label="Search employees">
                     </div>
                     <div class="table-wrap">
-                        <table class="table">
+                        <table class="table table-employees">
                             <thead>
                                 <tr>
-                                    <th>Employee</th>
-                                    <th>Role</th>
+                                    <th>Name</th>
                                     <th>Phone</th>
-                                    <th>Joined</th>
+                                    <th>Role</th>
                                     <th>Salary (PKR)</th>
-                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Salary status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody id="tableBody">
                                 <tr>
-                                    <td data-label="Employee">
-                                        <div class="person"><span class="avatar sm">HA</span>
-                                            <div><strong>Hamza Ali</strong><small>hamza.ali@example.com</small></div>
-                                        </div>
-                                    </td>
+                                    <td data-label="Name">Hamza Ali</td>
+                                    <td data-label="Phone" class="nowrap">0300 1234567</td>
                                     <td data-label="Role">Store Manager</td>
-                                    <td data-label="Phone">0300 1234567</td>
-                                    <td data-label="Joined">Jan 12, 2024</td>
-                                    <td data-label="Salary (PKR)">Rs 85,000</td>
-                                    <td data-label="Status"><span class="badge active">Active</span></td>
+                                    <td data-label="Salary (PKR)" class="nowrap">Rs 85,000</td>
+                                    <td data-label="Joined" class="nowrap">Jan 12, 2024</td>
+                                    <td data-label="Salary status" class="nowrap"><button type="button"
+                                            class="pay-btn paid" aria-pressed="true"><svg viewBox="0 0 24 24"
+                                                aria-hidden="true">
+                                                <path d="M5 12l5 5L20 7" />
+                                            </svg>Paid</button></td>
                                     <td data-label="Action"><button class="icon-btn danger"
                                             aria-label="Delete employee"><svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                                             </svg></button></td>
                                 </tr>
                                 <tr>
-                                    <td data-label="Employee">
-                                        <div class="person"><span class="avatar sm">UT</span>
-                                            <div><strong>Usman Tariq</strong><small>usman.tariq@example.com</small>
-                                            </div>
-                                        </div>
-                                    </td>
+                                    <td data-label="Name">Usman Tariq</td>
+                                    <td data-label="Phone" class="nowrap">0321 7654321</td>
                                     <td data-label="Role">Sales Associate</td>
-                                    <td data-label="Phone">0321 7654321</td>
-                                    <td data-label="Joined">Mar 03, 2024</td>
-                                    <td data-label="Salary (PKR)">Rs 45,000</td>
-                                    <td data-label="Status"><span class="badge active">Active</span></td>
+                                    <td data-label="Salary (PKR)" class="nowrap">Rs 45,000</td>
+                                    <td data-label="Joined" class="nowrap">Mar 03, 2024</td>
+                                    <td data-label="Salary status" class="nowrap"><button type="button"
+                                            class="pay-btn paid" aria-pressed="true"><svg viewBox="0 0 24 24"
+                                                aria-hidden="true">
+                                                <path d="M5 12l5 5L20 7" />
+                                            </svg>Paid</button></td>
                                     <td data-label="Action"><button class="icon-btn danger"
                                             aria-label="Delete employee"><svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                                             </svg></button></td>
                                 </tr>
                                 <tr>
-                                    <td data-label="Employee">
-                                        <div class="person"><span class="avatar sm">BR</span>
-                                            <div><strong>Bilal Raza</strong><small>bilal.raza@example.com</small></div>
-                                        </div>
-                                    </td>
+                                    <td data-label="Name">Bilal Raza</td>
+                                    <td data-label="Phone" class="nowrap">0333 9988776</td>
                                     <td data-label="Role">Warehouse Keeper</td>
-                                    <td data-label="Phone">0333 9988776</td>
-                                    <td data-label="Joined">Jun 18, 2024</td>
-                                    <td data-label="Salary (PKR)">Rs 50,000</td>
-                                    <td data-label="Status"><span class="badge active">Active</span></td>
+                                    <td data-label="Salary (PKR)" class="nowrap">Rs 50,000</td>
+                                    <td data-label="Joined" class="nowrap">Jun 18, 2024</td>
+                                    <td data-label="Salary status" class="nowrap"><button type="button"
+                                            class="pay-btn pending" aria-pressed="false">Mark as paid</button></td>
                                     <td data-label="Action"><button class="icon-btn danger"
                                             aria-label="Delete employee"><svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                                             </svg></button></td>
                                 </tr>
                                 <tr>
-                                    <td data-label="Employee">
-                                        <div class="person"><span class="avatar sm">SM</span>
-                                            <div><strong>Saad Mehmood</strong><small>saad.mehmood@example.com</small>
-                                            </div>
-                                        </div>
-                                    </td>
+                                    <td data-label="Name">Saad Mehmood</td>
+                                    <td data-label="Phone" class="nowrap">0345 1122334</td>
                                     <td data-label="Role">Cashier</td>
-                                    <td data-label="Phone">0345 1122334</td>
-                                    <td data-label="Joined">Sep 01, 2025</td>
-                                    <td data-label="Salary (PKR)">Rs 42,000</td>
-                                    <td data-label="Status"><span class="badge on-leave">On leave</span></td>
+                                    <td data-label="Salary (PKR)" class="nowrap">Rs 42,000</td>
+                                    <td data-label="Joined" class="nowrap">Sep 01, 2025</td>
+                                    <td data-label="Salary status" class="nowrap"><button type="button"
+                                            class="pay-btn pending" aria-pressed="false">Mark as paid</button></td>
                                     <td data-label="Action"><button class="icon-btn danger"
                                             aria-label="Delete employee"><svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                                             </svg></button></td>
                                 </tr>
                                 <tr>
-                                    <td data-label="Employee">
-                                        <div class="person"><span class="avatar sm">FA</span>
-                                            <div><strong>Faizan Ahmed</strong><small>faizan.ahmed@example.com</small>
-                                            </div>
-                                        </div>
-                                    </td>
+                                    <td data-label="Name">Faizan Ahmed</td>
+                                    <td data-label="Phone" class="nowrap">0312 5566778</td>
                                     <td data-label="Role">Delivery Rider</td>
-                                    <td data-label="Phone">0312 5566778</td>
-                                    <td data-label="Joined">Nov 10, 2025</td>
-                                    <td data-label="Salary (PKR)">Rs 38,000</td>
-                                    <td data-label="Status"><span class="badge active">Active</span></td>
+                                    <td data-label="Salary (PKR)" class="nowrap">Rs 38,000</td>
+                                    <td data-label="Joined" class="nowrap">Nov 10, 2025</td>
+                                    <td data-label="Salary status" class="nowrap"><button type="button"
+                                            class="pay-btn paid" aria-pressed="true"><svg viewBox="0 0 24 24"
+                                                aria-hidden="true">
+                                                <path d="M5 12l5 5L20 7" />
+                                            </svg>Paid</button></td>
                                     <td data-label="Action"><button class="icon-btn danger"
                                             aria-label="Delete employee"><svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
