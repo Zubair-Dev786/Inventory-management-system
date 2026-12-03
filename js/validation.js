@@ -56,3 +56,87 @@ export const formValidation = (name, email, password, confirmPassword) => {
 
     return true;
 };
+
+
+
+export const salesFormValidation = (customer, product, quantity, price, date) => {
+
+    if (customer !== false) {
+        if (customer.trim() === "") {
+            showError('Please Enter a Customer name!');
+            return false;
+        }
+    };
+
+    if (product !== false) {
+        if (product === "") {
+            showError('Please select a product!');
+            return false;
+        };
+    };
+
+    if (quantity !== false) {
+        if ((!Number.isFinite(Number(quantity)) || Number(quantity) <= 0)) {
+            showError('Please enter a valid selling quantity!');
+            return false;
+        };
+    };
+
+    if (price !== false) {
+        if ((!Number.isFinite(Number(price)) || Number(price) <= 0)) {
+            showError('Please enter a valid selling price!');
+            return false;
+        };
+    };
+
+    if (date !== false) {
+        if (date === "") {
+            showError('Please select a selling date!');
+            return false;
+        };
+    };
+
+    return true;
+};
+
+
+export const purchaseFormValidation = (supplierName, product, quantity, price, date) => {
+
+    if (supplierName !== false) {
+        if (supplierName.trim() === "") {
+            showError('Please Enter a Customer name!');
+            return false;
+        }
+    };
+
+    if (product !== false) {
+        if (product === "") {
+            showError('Please select a product!');
+            return false;
+        };
+    };
+
+    if (quantity !== false) {
+        if ((!Number.isFinite(Number(quantity)) || Number(quantity) <= 0)) {
+            showError('Please enter a valid selling quantity!');
+            return false;
+        };
+    };
+
+    if (price !== false) {
+        if ((!Number.isFinite(Number(price)) || Number(price) <= 0)) {
+            showError('Please enter a valid selling price!');
+            return false;
+        };
+    };
+
+    if (date !== false) {
+        if (date === "") {
+            showError('Please select a selling date!');
+            return false;
+        };
+    };
+
+    return true;
+};
+
