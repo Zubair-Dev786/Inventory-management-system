@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shelfwise - inventory management for growing businesses.">
   <title>Dashboard | Shelfwise</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314213d%27/%3E%3Cpath d=%27M8 10h16M8 16h11M8 22h16%27 stroke=%27%23d9822b%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -25,7 +27,10 @@
             <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
           </svg>Sales</a><a href="purchases.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
-          </svg>Purchases</a></nav>
+          </svg>Purchases</a><a href="employees.html" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+          </svg>Employees</a></nav>
       <div class="sidebar-bottom">
         <div class="user"><span class="avatar">SA</span>
           <div><strong>Store Admin</strong><small>My Business</small></div>
@@ -45,22 +50,36 @@
       </header>
       <main class="main">
         <section class="stats" aria-label="Business overview">
-          <article class="stat ">
-            <p>Total products</p><strong id="statProducts">248</strong><small>Across 6 categories</small>
+          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" />
+              </svg></span>
+            <p>Total products</p><strong id="statProducts">248</strong><small>Items in your inventory</small>
           </article>
-          <article class="stat ">
+          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h18v12H3zM3 7l3-4h12l3 4M16 13h2" />
+              </svg></span>
             <p>Stock value</p><strong id="statValue">Rs 2,450,000</strong><small>Based on purchase price</small>
           </article>
-          <article class="stat up">
+          <article class="stat up"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+              </svg></span>
             <p>Total sales</p><strong id="statSales">Rs 526,000</strong><small>This month</small>
           </article>
-          <article class="stat ">
+          <article class="stat "><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01" />
+              </svg></span>
             <p>Total purchases</p><strong id="statPurchases">Rs 332,000</strong><small>This month</small>
           </article>
-          <article class="stat warn">
+          <article class="stat warn"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+              </svg></span>
             <p>Low stock items</p><strong id="statLow">7</strong><small>Need reordering</small>
           </article>
-          <article class="stat warn">
+          <article class="stat warn"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M15 9l-6 6M9 9l6 6" />
+              </svg></span>
             <p>Out of stock</p><strong id="statOut">2</strong><small>Currently unavailable</small>
           </article>
         </section>
@@ -70,9 +89,8 @@
 
 
 
-  <script type="module" src="./js/auth.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/layout.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/dashboard.js"></script>
 </body>
 
