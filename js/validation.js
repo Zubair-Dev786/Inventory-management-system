@@ -1,7 +1,7 @@
 const showError = (message) => {
     Swal.fire({
         icon: 'error',
-        title: 'Required Field Missing',
+        title: 'Something went wrong',
         text: message,
         confirmButtonText: 'Fix It',
         confirmButtonColor: '#d33',
@@ -18,9 +18,9 @@ export const formValidation = (name, email, password, confirmPassword) => {
 
     if (name !== false) {
         if (name.trim() === "") {
-            showError('Please fill out all required fields before submitting.');
+            showError('Please complete all required fields.');
             return false
-        } else if (name.trim().length === 0) {
+        } else if (name.trim().length < 3) {
             showError('Please Enter a Valid Name');
             return false;
         }
@@ -29,10 +29,10 @@ export const formValidation = (name, email, password, confirmPassword) => {
 
     if (email !== false) {
         if (email.trim() === "") {
-            showError('Please fill out all required fields before submitting.');
+            showError('Please complete all required fields.');
             return false;
-        } else if (!emailRegex.test(email)) {
-            showError('Please Enter a Valid email');
+        } else if (!emailRegex.test(email.trim())) {
+            showError('Please enter a valid email address.');
             return false;
         }
     };
@@ -40,7 +40,7 @@ export const formValidation = (name, email, password, confirmPassword) => {
 
     if (password !== false) {
         if (!password || password.trim().length < 6) {
-            showError('Password minimum length required is 6 characters.');
+            showError('Password must be at least 6 characters long.');
             return false;
         }
     };
@@ -48,7 +48,7 @@ export const formValidation = (name, email, password, confirmPassword) => {
 
     if (confirmPassword !== false) {
         if (confirmPassword !== password) {
-            showError('Passwords do not match.');
+            showError('Your passwords do not match.');
             return false;
         }
     };

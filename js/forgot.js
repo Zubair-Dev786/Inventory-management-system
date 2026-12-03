@@ -22,7 +22,7 @@ forgotBtn.onclick = async (e) => {
         return false
     };
 
-    forgotBtn.textContent = "Sending...";
+    forgotBtn.textContent = "Sending reset link...";
     forgotBtn.disabled = true;
 
     try {
@@ -33,7 +33,7 @@ forgotBtn.onclick = async (e) => {
         if (error) {
             Swal.fire({
                 icon: 'error',
-                title: 'Opps',
+                title: 'Something went wrong',
                 text: error.message,
                 confirmButtonText: 'Fix It',
                 confirmButtonColor: '#d33',
@@ -44,8 +44,7 @@ forgotBtn.onclick = async (e) => {
             Swal.fire({
                 icon: 'success',
                 title: 'Account Created!',
-                text: 'Reset password link send in your email successfully.',
-                confirmButtonText: 'Continue to Dashboard',
+                text: 'Password reset instructions have been sent to your email.',
                 confirmButtonColor: '#2563eb',
                 allowOutsideClick: false,
                 timer: 4000,
@@ -55,7 +54,7 @@ forgotBtn.onclick = async (e) => {
     } catch (error) {
         Swal.fire({
             icon: 'error',
-            title: 'Opps',
+            title: 'Something went wrong',
             text: error.message,
             confirmButtonText: 'Fix It',
             confirmButtonColor: '#d33',

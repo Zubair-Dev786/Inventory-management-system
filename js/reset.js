@@ -21,7 +21,7 @@ resetBtn.onclick = async (e) => {
         return false
     };
 
-    resetBtn.textContent = "Updating...";
+    resetBtn.textContent = "Updating password...";
     resetBtn.disabled = true;
 
     try {
@@ -34,7 +34,7 @@ resetBtn.onclick = async (e) => {
         if (error) {
             Swal.fire({
                 icon: 'error',
-                title: 'Opps',
+                title: 'Something went wrong',
                 text: error.message,
                 confirmButtonText: 'Fix It',
                 confirmButtonColor: '#d33',
@@ -46,17 +46,17 @@ resetBtn.onclick = async (e) => {
                 toast: true,
                 position: 'top-end',
                 icon: 'success',
-                title: 'Login Successful!',
+                title: 'Your password has been updated successfully.',
                 showConfirmButton: false,
-                timer: 2000
-            })
-
-            window.location.href = 'login.html';
+                timer: 1500
+            }).then(() => {
+                window.location.href = 'login.html';
+            });
         };
     } catch (error) {
         Swal.fire({
             icon: 'error',
-            title: 'Opps',
+            title: 'Something went wrong',
             text: error.message,
             confirmButtonText: 'Fix It',
             confirmButtonColor: '#d33',

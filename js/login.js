@@ -23,7 +23,7 @@ loginBtn.onclick = async (e) => {
         return false
     };
 
-    loginBtn.textContent = "Login in....";
+    loginBtn.textContent = "Signing in...";
     loginBtn.disabled = true;
 
     try {
@@ -37,7 +37,7 @@ loginBtn.onclick = async (e) => {
         if (error) {
             Swal.fire({
                 icon: 'error',
-                title: 'Opps',
+                title: 'Something went wrong',
                 text: error.message,
                 confirmButtonText: 'Fix It',
                 confirmButtonColor: '#d33',
@@ -49,16 +49,17 @@ loginBtn.onclick = async (e) => {
                 toast: true,
                 position: 'top-end',
                 icon: 'success',
-                title: 'Login Successful!',
+                title: 'Signed in successfully!',
                 showConfirmButton: false,
-                timer: 2000
-            })
-            window.location.href = 'dashboard.html';
+                timer: 1500
+            }).then(() => {
+                window.location.href = 'dashboard.html';
+            });
         };
     } catch (error) {
         Swal.fire({
             icon: 'error',
-            title: 'Opps',
+            title: 'Something went wrong',
             text: error.message,
             confirmButtonText: 'Fix It',
             confirmButtonColor: '#d33',

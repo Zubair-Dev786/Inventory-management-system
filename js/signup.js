@@ -25,36 +25,45 @@ signupBtn.onclick = async (e) => {
         return false
     };
 
-    signupBtn.textContent = "Signning in....";
+    signupBtn.textContent = "Creating account...";
     signupBtn.disabled = true;
 
     try {
 
         const { data, error } = await supabase.auth.signUp({
-            email: email.value,
+            email: email.value.trim(),
             password: password.value,
-        }); options: {
-            data: {
-                full_name: fullName.value.trim()
+            options: {
+                data: {
+                    full_name: fullName.value.trim()
+                }
             }
-        }
+        });
 
 
         if (error) {
             Swal.fire({
                 icon: 'error',
-                title: 'Opps',
+                title: 'Something went wrong',
                 text: error.message,
                 confirmButtonText: 'Fix It',
                 confirmButtonColor: '#d33',
                 background: '#fff',
                 iconColor: '#d33'
             });
+        } else if (data.user && data.user.identities?.length === 0) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Account Already Exists',
+                text: 'An account with this email address may already be registered. Please try signing in.',
+                confirmButtonText: 'Understood',
+                confirmButtonColor: '#2563eb'
+            });
         } else {
             Swal.fire({
                 icon: 'success',
                 title: 'Account Created!',
-                text: 'Your registration was successfully!.',
+                text: 'Your account has been created successfully.',
                 confirmButtonText: 'Continue to Dashboard',
                 confirmButtonColor: '#2563eb',
                 allowOutsideClick: false,
@@ -66,7 +75,7 @@ signupBtn.onclick = async (e) => {
     } catch (error) {
         Swal.fire({
             icon: 'error',
-            title: 'Opps',
+            title: 'Something went wrong',
             text: error.message,
             confirmButtonText: 'Fix It',
             confirmButtonColor: '#d33',
