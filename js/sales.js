@@ -1,4 +1,5 @@
 import { salesFormValidation } from "./validation.js";
+import { supabase } from "./supabase.js";
 
 const partyName = document.getElementById('partyName');
 const productSelect = document.getElementById('productSelect');
@@ -9,6 +10,16 @@ const saveBtn = document.getElementById('saveBtn');
 const searchInput = document.getElementById('searchInput');
 const tableBody = document.getElementById('tableBody');
 const emptyState = document.getElementById('emptyState');
+
+
+
+const reset = () => {
+    partyName.value = "";
+    productSelect.value = "";
+    quantity.value = "";
+    unitPrice.value = "";
+    date.value = "";
+};
 
 
 
@@ -52,6 +63,7 @@ saveBtn.onclick = (e) => {
                 timer: 4000,
                 timerProgressBar: true
             });
+            reset();
         }
     } catch (error) {
         Swal.fire({

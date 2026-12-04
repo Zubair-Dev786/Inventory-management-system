@@ -1,3 +1,6 @@
+import { purchaseFormValidation } from "./validation.js";
+import { supabase } from "./supabase.js";
+
 const partyName = document.getElementById('partyName');
 const productName = document.getElementById('productName');
 const quantity = document.getElementById('quantity');
@@ -10,10 +13,20 @@ const emptyState = document.getElementById('emptyState');
 
 
 
+const reset = () => {
+    partyName.value = "";
+    productName.value = "";
+    quantity.value = "";
+    unitPrice.value = "";
+    date.value = "";
+}
+
+
+
 saveBtn.onclick = (e) => {
     e.preventDefault();
 
-    const validation = salesFormValidation(
+    const validation = purchaseFormValidation(
         partyName.value,
         productName.value,
         quantity.value,
@@ -61,6 +74,7 @@ saveBtn.onclick = (e) => {
             background: '#fff',
             iconColor: '#d33'
         });
+        reset();
     } finally {
         saveBtn.textContent = "Record purchase";
         saveBtn.disabled = false;

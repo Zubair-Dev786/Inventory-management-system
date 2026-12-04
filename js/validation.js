@@ -140,3 +140,51 @@ export const purchaseFormValidation = (supplierName, product, quantity, price, d
     return true;
 };
 
+
+
+export const employeeFormValidation = (employeeName, phoneNumber, employeeRole, employeeSaylari, date) => {
+
+    if (employeeName !== false) {
+        if (employeeName.trim() === "") {
+            showError('Please Enter a Employee Name!');
+            return false;
+        } else if (employeeName.trim().length < 3) {
+            showError('Please Enter a Valid Employee Name!');
+            return false;
+        };
+    };
+
+    if (phoneNumber !== false) {
+        if ((!Number.isFinite(Number(phoneNumber)) || Number(phoneNumber) <= 0) || Number(phoneNumber) > 11) {
+            showError("Please Enter a Valid phone Number!");
+            return false;
+        };
+    };
+
+
+    if (employeeRole !== false) {
+        if (employeeRole.trim() === "") {
+            showError('Please Enter a Employee role');
+            return false;
+        };
+    };
+
+
+    if (employeeSaylari !== false) {
+        if ((!Number.isFinite(Number(employeeSaylari)) || Number(phoneNumber) <= 0)) {
+            showError('Please Enter a Valid Saylari');
+            return false;
+        };
+    };
+
+
+    if (date !== false) {
+        if (date === "") {
+            showError('Please select a selling date!');
+            return false;
+        };
+    };
+
+    return true;
+}
+
