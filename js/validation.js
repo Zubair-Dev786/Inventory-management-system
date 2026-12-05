@@ -155,8 +155,8 @@ export const employeeFormValidation = (employeeName, phoneNumber, employeeRole, 
     };
 
     if (phoneNumber !== false) {
-        if ((!Number.isFinite(Number(phoneNumber)) || Number(phoneNumber) <= 0) || Number(phoneNumber) > 11) {
-            showError("Please Enter a Valid phone Number!");
+        if ((!Number.isFinite(Number(phoneNumber)) || Number(phoneNumber) <= 0) || Number(phoneNumber).length > 11) {
+            showError("Please enter a valid 11-digit phone number.");
             return false;
         };
     };
@@ -164,15 +164,15 @@ export const employeeFormValidation = (employeeName, phoneNumber, employeeRole, 
 
     if (employeeRole !== false) {
         if (employeeRole.trim() === "") {
-            showError('Please Enter a Employee role');
+            showError('Please select or enter an employee role.');
             return false;
         };
     };
 
 
     if (employeeSaylari !== false) {
-        if ((!Number.isFinite(Number(employeeSaylari)) || Number(phoneNumber) <= 0)) {
-            showError('Please Enter a Valid Saylari');
+        if ((!Number.isFinite(Number(employeeSaylari)) || Number(employeeSaylari) <= 0)) {
+            showError('Please enter a valid salary amount greater than 0.');
             return false;
         };
     };
@@ -180,7 +180,7 @@ export const employeeFormValidation = (employeeName, phoneNumber, employeeRole, 
 
     if (date !== false) {
         if (date === "") {
-            showError('Please select a selling date!');
+            showError('Please select a valid joining date.');
             return false;
         };
     };

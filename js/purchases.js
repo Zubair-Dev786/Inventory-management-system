@@ -23,7 +23,7 @@ const reset = () => {
 
 
 
-saveBtn.onclick = (e) => {
+saveBtn.onclick = async (e) => {
     e.preventDefault();
 
     const validation = purchaseFormValidation(
@@ -42,6 +42,10 @@ saveBtn.onclick = (e) => {
     saveBtn.disabled = true;
 
     try {
+
+        const { error } = await supabase
+            .from('countries')
+            .insert({ id: 1, name: 'Mordor' })
 
         if (error) {
             Swal.fire({
