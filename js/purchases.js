@@ -19,6 +19,12 @@ const reset = () => {
     quantity.value = "";
     unitPrice.value = "";
     date.value = "";
+};
+
+
+
+const displayData = () => {
+    
 }
 
 
@@ -41,11 +47,19 @@ saveBtn.onclick = async (e) => {
     saveBtn.textContent = "Recording purchase...";
     saveBtn.disabled = true;
 
+
+    const purchases = {
+        supplier_name: partyName.value,
+        quantity: quantity.value,
+        purchase_price: unitPrice.value,
+        purchase_date: date.value
+    };
+
     try {
 
         const { error } = await supabase
-            .from('countries')
-            .insert({ id: 1, name: 'Mordor' })
+            .from('purchases')
+            .insert(purchases)
 
         if (error) {
             Swal.fire({
@@ -67,6 +81,7 @@ saveBtn.onclick = async (e) => {
                 timer: 4000,
                 timerProgressBar: true
             });
+            reset();
         }
     } catch (error) {
         Swal.fire({
@@ -78,7 +93,6 @@ saveBtn.onclick = async (e) => {
             background: '#fff',
             iconColor: '#d33'
         });
-        reset();
     } finally {
         saveBtn.textContent = "Record purchase";
         saveBtn.disabled = false;
