@@ -49,3 +49,7 @@ CREATE TABLE salary_payments (
     paid_date DATE DEFAULT CURRENT_DATE,
     UNIQUE (employee_id, month)
 );
+
+
+
+

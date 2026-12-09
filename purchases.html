@@ -57,11 +57,11 @@
             <div class="field"><label for="partyName">Supplier</label><input type="text" id="partyName"
                 placeholder="Enter supplier name" required></div>
             <div class="field"><label for="productName">Product name</label><input type="text" id="productName"
-                placeholder="Enter product name, e.g. Wireless Mouse" required></div>
+                placeholder="Enter product name" required></div>
             <div class="field"><label for="quantity">Quantity</label><input type="number" id="quantity" min="1"
-                placeholder="Enter quantity, e.g. 25" required></div>
+                placeholder="Enter purchase quantity" required></div>
             <div class="field"><label for="unitPrice">Purchase price per unit (PKR)</label><input type="number"
-                id="unitPrice" min="0" step="0.01" placeholder="Enter purchase price per unit, e.g. 1200" required>
+                id="unitPrice" min="0" step="0.01" placeholder="Enter purchase price" required>
             </div>
             <div class="field"><label for="date">Date</label><input type="date" id="date" required></div>
             <div class="field form-action"><button type="submit" class="btn btn-primary btn-block" id="saveBtn">Record
@@ -80,60 +80,18 @@
                   <th>Supplier</th>
                   <th>Product</th>
                   <th>Qty</th>
+                  <th>Price</th>
                   <th>Total (PKR)</th>
                   <th>Date</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody id="tableBody">
-                <tr>
-                  <td data-label="Supplier">Al-Noor Supplies</td>
-                  <td data-label="Product">Packing Tape 48mm</td>
-                  <td data-label="Qty">200</td>
-                  <td data-label="Total (PKR)">Rs 50,000</td>
-                  <td data-label="Date">Nov 28, 2026</td>
-                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-                      </svg></button></td>
-                </tr>
-                <tr>
-                  <td data-label="Supplier">PrintCo Traders</td>
-                  <td data-label="Product">Thermal Label Roll</td>
-                  <td data-label="Qty">80</td>
-                  <td data-label="Total (PKR)">Rs 36,800</td>
-                  <td data-label="Date">Nov 26, 2026</td>
-                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-                      </svg></button></td>
-                </tr>
-                <tr>
-                  <td data-label="Supplier">TechBridge Wholesale</td>
-                  <td data-label="Product">USB-C Hub 7-in-1</td>
-                  <td data-label="Qty">50</td>
-                  <td data-label="Total (PKR)">Rs 125,000</td>
-                  <td data-label="Date">Nov 21, 2026</td>
-                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-                      </svg></button></td>
-                </tr>
-                <tr>
-                  <td data-label="Supplier">Al-Noor Supplies</td>
-                  <td data-label="Product">Wireless Mouse</td>
-                  <td data-label="Qty">100</td>
-                  <td data-label="Total (PKR)">Rs 120,000</td>
-                  <td data-label="Date">Nov 18, 2026</td>
-                  <td data-label="Action"><button class="icon-btn danger" aria-label="Delete record"><svg
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-                      </svg></button></td>
-                </tr>
+
               </tbody>
             </table>
           </div>
-          <p class="empty" id="emptyState" hidden>No records yet. Add your first purchase above.</p>
+          <p class="empty" id="emptyState"></p>
         </section>
       </main>
     </div>
